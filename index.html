@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6성 반지 세공 확률 눌러보기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Ring Reforge Simulator</p>
+      <h1>6성 반지 세공 확률 눌러보기</h1>
+      <p class="subtitle">반지 등급, 부적, 횟수를 고르고 결과만 확인하는 간단한 확률 시뮬레이터</p>
+    </section>
+
+    <section class="panel">
+      <h2>세공 조건</h2>
+
+      <div class="field">
+        <label for="ringSelect">재료 반지</label>
+        <select id="ringSelect">
+          <option value="20" data-label="4성 반지">4성 반지 · 20%</option>
+          <option value="25" data-label="5성 반지">5성 반지 · 25%</option>
+          <option value="30" data-label="6성 반지" selected>6성 반지 · 30%</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="talismanSelect">부적</label>
+        <select id="talismanSelect">
+          <option value="0" data-label="부적 없음">부적 없음 · +0%</option>
+          <option value="5" data-label="초록부적">초록부적 · +5%</option>
+          <option value="10" data-label="파란부적">파란부적 · +10%</option>
+          <option value="20" data-label="전설부적">전설부적 · +20%</option>
+          <option value="40" data-label="고대부적">고대부적 · +40%</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="attemptInput">세공 횟수 <span>최대 30회</span></label>
+        <input id="attemptInput" type="number" min="1" max="30" value="1" />
+      </div>
+
+      <div class="chanceBox">
+        <span>최종 성공 확률</span>
+        <strong id="chanceText">30%</strong>
+      </div>
+
+      <label class="checkRow">
+        <input id="nicknameToggle" type="checkbox" />
+        <span>각 회차 닉네임 설정하기</span>
+      </label>
+
+      <div id="nicknameArea" class="nicknameArea hidden">
+        <div class="nicknameHead">
+          <h3>닉네임</h3>
+          <button id="clearNicknamesButton" type="button" class="smallButton">닉네임 비우기</button>
+        </div>
+        <div id="nicknameList" class="nicknameList"></div>
+      </div>
+
+      <div class="buttonRow">
+        <button id="runButton" type="button" class="primaryButton">세공하기</button>
+        <button id="resetButton" type="button" class="secondaryButton">결과 초기화</button>
+      </div>
+    </section>
+
+    <section id="resultPanel" class="panel resultPanel hidden">
+      <h2>결과</h2>
+
+      <div class="resultSummary">
+        <div>
+          <span>조건</span>
+          <strong id="conditionText">-</strong>
+        </div>
+        <div>
+          <span>최종 확률</span>
+          <strong id="summaryChanceText">-</strong>
+        </div>
+        <div>
+          <span>시도 횟수</span>
+          <strong id="summaryAttemptText">-</strong>
+        </div>
+        <div>
+          <span>성공</span>
+          <strong id="successCountText">-</strong>
+        </div>
+        <div>
+          <span>실패</span>
+          <strong id="failCountText">-</strong>
+        </div>
+      </div>
+
+      <div id="resultList" class="resultList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
