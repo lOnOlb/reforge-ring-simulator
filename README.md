@@ -18,11 +18,3 @@ GitHub Pages에 바로 올릴 수 있는 정적 사이트입니다.
 - 각 회차별 닉네임 설정 가능
 - 결과는 성공/실패만 표시
 
-## GitHub Pages 사용법
-
-1. 새 GitHub repository를 만든다.
-2. `index.html`, `style.css`, `script.js`, `README.md`를 업로드한다.
-3. Repository의 `Settings` → `Pages`로 이동한다.
-4. `Deploy from a branch`를 선택한다.
-5. Branch를 `main`, 폴더를 `/root`로 설정한다.
-6. 저장하면 사이트 주소가 생성된다.
